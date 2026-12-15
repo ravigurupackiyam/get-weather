@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function SearchForm({ onSearch, disabled }) {
+export default function SearchForm({ onSearch, onLocate, disabled }) {
     const [city, setCity] = useState("");
 
     const handleSubmit = (e) => {
@@ -19,6 +19,16 @@ export default function SearchForm({ onSearch, disabled }) {
             />
             <button type="submit" disabled={disabled}>
                 Search
+            </button>
+            <button
+                type="button"
+                className="locate"
+                onClick={onLocate}
+                disabled={disabled}
+                title="Use my location"
+                aria-label="Use my location"
+            >
+                📍
             </button>
         </form>
     );

@@ -63,3 +63,36 @@ body {
     text-transform: capitalize;
     color: #555;
 }
+
+.search .locate {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+}
+
+.recent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.recent button {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.recent button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.recent .clear {
+    border: 0;
+    background: none;
+    color: #dc2626;
+}
