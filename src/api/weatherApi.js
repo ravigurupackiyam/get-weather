@@ -1,11 +1,11 @@
 const API_KEY = import.meta.env.VITE_OPENWEATHER_KEY;
-const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
 async function request(path, params, signal) { //{ q: "Chennai" } or { lat, lon }
     const qs = new URLSearchParams({ ...params, units: "metric", appid: API_KEY });
-    // console.log(qs);
-    // return;
 
+    // console.log(`${BASE_URL}/${path}?${qs}`);
+    // return;
     let res;
     try {
         res = await fetch(`${BASE_URL}/${path}?${qs}`, { signal });
@@ -13,6 +13,7 @@ async function request(path, params, signal) { //{ q: "Chennai" } or { lat, lon 
         if (err.name === "AbortError") throw err;
         throw new Error("Network error. Check your connection.");
     }
+    console.log(res);
 
     if (!res.ok) {
         if (res.status === 404) throw new Error("City not found.");

@@ -1,5 +1,8 @@
-export default function Status({ loading, error }) {
-  if (loading) return <p className="status">Loading...</p>;
-  if (error) return <p className="status error">{error}</p>;
-  return null;
+export default function Status({ error }) {
+  if (!error) return null;
+  return (
+    <p className="status error" role="alert">
+      {error}
+    </p>
+  );
 }

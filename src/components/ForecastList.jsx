@@ -1,9 +1,27 @@
-import React from 'react'
+import { toDisplayTemp } from "../utils/units";
 
-function ForecastList() {
+export default function ForecastList({ forecast, units }) {
+  if (!forecast.length) return null;
+
   return (
-    <div>ForecastList</div>
-  )
-}
+    <div className="forecast">
+      {forecast.map((item) => {
+        const { icon, description } = item.weather[0];
+        const day = new Date(item.dt * 1000).toLocaleDateString(undefined, {
+          weekday: "short",
+        });
 
-export default ForecastList
+        return (
+          <div key={item.dt} className="forecast-day">
+            <p>{day}</p>
+            <img
+              src={`https://openweathermap.org/img/wn/${icon}.png`}
+              alt={description}
+            />
+            <p>{toDisplayTemp(item.main.temp, units)}°</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
